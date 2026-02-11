@@ -1,0 +1,5 @@
+{
+  "name": "Binance Voucher Finder",
+  "description": "A specialized tool that uses the Gemini API with Google Search grounding to find the latest Binance voucher and promo codes published on the internet within the last 48 hours.",
+  "requestFramePermissions": []
+}
