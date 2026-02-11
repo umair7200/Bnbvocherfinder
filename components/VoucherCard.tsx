@@ -16,34 +16,45 @@ const VoucherCard: React.FC<VoucherCardProps> = ({ voucher }) => {
   };
 
   return (
-    <div className="bg-[#111111] border border-[#333333] rounded-xl p-5 hover:border-[#00D4FF] transition-all group shadow-lg">
-      <div className="flex justify-between items-start mb-4">
-        <span className="text-xs font-bold text-[#00D4FF] bg-[#00D4FF]/10 px-2 py-1 rounded uppercase tracking-wider">
+    <div className="bg-[#111111] border border-[#222222] rounded-xl p-6 hover:border-[#00D4FF] transition-all group shadow-[0_4px_20px_rgba(0,0,0,0.5)] relative overflow-hidden">
+      <div className="absolute top-0 right-0 w-32 h-32 bg-[#00D4FF]/5 rounded-full -mr-16 -mt-16 blur-2xl group-hover:bg-[#00D4FF]/10 transition-all" />
+      
+      <div className="flex justify-between items-start mb-6 relative z-10">
+        <span className="text-[10px] font-bold text-[#00D4FF] bg-[#00D4FF]/10 px-2.5 py-1 rounded-md uppercase tracking-[0.15em]">
           {voucher.sourceLabel}
         </span>
         <button 
           onClick={handleCopy}
-          className={`text-xs px-3 py-1.5 rounded-md font-medium transition-colors ${
+          className={`text-[11px] px-3.5 py-1.5 rounded-md font-bold transition-all transform active:scale-95 ${
             copied 
-              ? 'bg-green-500 text-white' 
-              : 'bg-[#222222] text-[#FFFFFF] hover:bg-[#333333]'
+              ? 'bg-[#00D4FF] text-black shadow-[0_0_15px_rgba(0,212,255,0.4)]' 
+              : 'bg-[#222222] text-white hover:bg-[#333333]'
           }`}
         >
-          {copied ? 'Copied!' : 'Copy Code'}
+          {copied ? 'COPIED' : 'COPY'}
         </button>
       </div>
       
-      <h3 className="text-2xl font-mono font-bold text-white mb-2 tracking-tight">
-        {voucher.code}
-      </h3>
+      <div className="relative z-10">
+        <h3 className="text-3xl font-mono font-black text-white mb-3 tracking-tighter group-hover:text-[#00D4FF] transition-colors">
+          {voucher.code}
+        </h3>
+        
+        <p className="text-[#999999] text-sm leading-relaxed min-h-[40px]">
+          {voucher.description}
+        </p>
+      </div>
       
-      <p className="text-[#999999] text-sm leading-relaxed">
-        {voucher.description}
-      </p>
-      
-      <div className="mt-4 pt-4 border-t border-[#333333] flex items-center gap-2">
-        <div className="w-2 h-2 rounded-full bg-[#00D4FF] animate-pulse" />
-        <span className="text-[10px] text-[#999999] uppercase font-semibold">Live Discoveries</span>
+      <div className="mt-6 pt-5 border-t border-[#222222] flex items-center justify-between relative z-10">
+        <div className="flex items-center gap-2">
+          <div className="w-1.5 h-1.5 rounded-full bg-[#00D4FF] animate-pulse shadow-[0_0_8px_#00D4FF]" />
+          <span className="text-[10px] text-[#666666] uppercase font-bold tracking-widest">Active</span>
+        </div>
+        <div className="opacity-0 group-hover:opacity-100 transition-opacity">
+          <svg className="w-4 h-4 text-[#333333]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </div>
       </div>
     </div>
   );

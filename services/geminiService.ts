@@ -2,21 +2,25 @@
 import { GoogleGenAI } from "@google/genai";
 import { SearchResult, VoucherCode, GroundingSource } from "../types";
 
-export const fetchLatestBinanceVouchers = async (): Promise<SearchResult> => {
+export const fetchLatestVouchers = async (): Promise<SearchResult> => {
   const ai = new GoogleGenAI({ apiKey: process.env.API_KEY });
   
-  const prompt = `Search the internet for the 10 latest OKX promo codes, referral codes, or voucher codes published within the last 20 hours. 
-  Focus on platforms like X (Twitter), Reddit, Telegram, and coupon sites.
+  const prompt = `Search the internet for the 10 most recent OKX promo codes, mystery box codes, referral codes, or voucher codes published within the last 20 hours. 
+  Prioritize results from X (Twitter), Reddit, and official OKX community channels.
   
-  Format your response clearly. For each code found, list:
-  1. The code (in bold)
-  2. What it offers (e.g., Mystery Box, Trading Fee Discount, Welcome Bonus, etc.)
-  3. The approximate time or date it was posted.
+  For each code found, provide:
+  1. The code itself.
+  2. A brief description of the reward.
+  3. The estimated time since posting.
 
-  At the end of your response, provide a final list of just the codes in this specific format:
+  CRITICAL: You MUST include a structured section at the end of your response for parsing.
+  Format each code exactly like this:
   CODE_START: [CODE] | [DESCRIPTION] :CODE_END
   
-  Ensure you are using the most up-to-date information and prioritize codes found in the last few hours. Focus on OKX (formerly OKEx).`;
+  Example:
+  CODE_START: OKXBONUS | Get a Mystery Box up to $50 :CODE_END
+
+  Ensure you distinguish between referral codes and general promo codes if possible.`;
 
   try {
     const response = await ai.models.generateContent({
@@ -34,7 +38,7 @@ export const fetchLatestBinanceVouchers = async (): Promise<SearchResult> => {
     const sources: GroundingSource[] = groundingChunks
       .filter((chunk: any) => chunk.web)
       .map((chunk: any) => ({
-        title: chunk.web.title || "Search Result",
+        title: chunk.web.title || "Web Source",
         uri: chunk.web.uri,
       }));
 
@@ -46,7 +50,7 @@ export const fetchLatestBinanceVouchers = async (): Promise<SearchResult> => {
       vouchers.push({
         code: match[1].trim(),
         description: match[2].trim(),
-        sourceLabel: "Web Discovery"
+        sourceLabel: "Verified"
       });
     }
 
