@@ -3,23 +3,25 @@ import React from 'react';
 
 const Header: React.FC = () => {
   return (
-    <header className="py-8 px-4 border-b border-[#2B3139] bg-[#1E2329]">
+    <header className="py-8 px-4 border-b border-[#333333] bg-[#111111]">
       <div className="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="bg-[#F3BA2F] p-2 rounded-lg">
-            <svg className="w-8 h-8 text-[#0B0E11]" fill="currentColor" viewBox="0 0 24 24">
-              <path d="M12 2L4.5 12L12 22L19.5 12L12 2ZM12 6.5L16 12L12 17.5L8 12L12 6.5Z" />
+          <div className="bg-white p-2 rounded-lg">
+            <svg className="w-8 h-8 text-black" viewBox="0 0 24 24" fill="currentColor">
+               <rect x="2" y="2" width="20" height="20" rx="2" fill="black" />
+               <path d="M6 6h12v12H6z" fill="white" />
+               <rect x="9" y="9" width="6" height="6" fill="black" />
             </svg>
           </div>
           <div>
-            <h1 className="text-2xl font-bold text-white">Binance Voucher Radar</h1>
-            <p className="text-[#929AA5] text-sm">Real-time search for valid promo codes</p>
+            <h1 className="text-2xl font-bold text-white">OKX Promo Radar</h1>
+            <p className="text-[#999999] text-sm">Real-time search for OKX codes & rewards</p>
           </div>
         </div>
         
-        <div className="flex items-center gap-2 text-sm text-[#929AA5] bg-[#0B0E11] px-4 py-2 rounded-full border border-[#2B3139]">
-          <span className="inline-block w-2 h-2 bg-yellow-500 rounded-full animate-ping" />
-          Live Web Monitoring (Last 48h)
+        <div className="flex items-center gap-2 text-sm text-[#999999] bg-[#000000] px-4 py-2 rounded-full border border-[#333333]">
+          <span className="inline-block w-2 h-2 bg-[#00D4FF] rounded-full animate-ping" />
+          Web Scanning (Last 20h)
         </div>
       </div>
     </header>
